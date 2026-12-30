@@ -4,3 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Netlify's Next.js runtime: turns the App Router pages, route handlers, server actions and
+# middleware into Netlify Functions. Installed automatically at build time.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
