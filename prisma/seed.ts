@@ -1,12 +1,12 @@
-import { PrismaClient } from "@prisma/client";
+﻿import { PrismaClient } from "@prisma/client";
 import { hash_password, encrypt_secret } from "../src/lib/crypto";
 import type { ProgramRules } from "../src/lib/rules/types";
 
 const prisma = new PrismaClient();
 
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Rules helpers
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const STD_LEVERAGE = {
   fx: "1:100",
@@ -14,7 +14,7 @@ const STD_LEVERAGE = {
   commodities: "1:20",
   indices: "1:20",
   crypto: "1:2",
-  swing: "FX 1:30 · Metals 1:8 · Commodities 1:10 · Indices 1:10 · Crypto 1:1",
+  swing: "FX 1:30 Â· Metals 1:8 Â· Commodities 1:10 Â· Indices 1:10 Â· Crypto 1:1",
 };
 
 const MICRO_LEVERAGE = {
@@ -23,7 +23,7 @@ const MICRO_LEVERAGE = {
   commodities: "1:10",
   indices: "1:10",
   crypto: "1:2",
-  swing: "FX 1:30 · Metals 1:8 · Commodities 1:10 · Indices 1:10 · Crypto 1:1",
+  swing: "FX 1:30 Â· Metals 1:8 Â· Commodities 1:10 Â· Indices 1:10 Â· Crypto 1:1",
 };
 
 const CRYPTO_LEVERAGE = {
@@ -32,7 +32,7 @@ const CRYPTO_LEVERAGE = {
   commodities: "1:10",
   indices: "1:10",
   crypto: "1:2",
-  swing: "FX 1:30 · Metals 1:8 · Commodities 1:10 · Indices 1:10 · Crypto 1:1",
+  swing: "FX 1:30 Â· Metals 1:8 Â· Commodities 1:10 Â· Indices 1:10 Â· Crypto 1:1",
 };
 
 const PROHIBITED = [
@@ -70,9 +70,9 @@ function rules(over: Partial<ProgramRules> & Pick<ProgramRules, "family" | "prog
   };
 }
 
-// ────────────────────────────────────────────────────────────────────────────
-// Program catalog — names, aliases, rules and prices match the reference
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Program catalog â€” names, aliases, rules and prices match the reference
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 interface SeedSize {
   size: number;
@@ -128,7 +128,7 @@ const CATALOG: SeedProgram[] = [
       features: [
         "No profit target, no evaluation",
         "No daily drawdown and no consistency rule",
-        "Smart Drawdown 10% → 5% after 5% profit",
+        "Smart Drawdown 10% â†’ 5% after 5% profit",
         "Up to 90% profit split with add-on",
         "Scaling to $1.28M",
       ],
@@ -152,7 +152,7 @@ const CATALOG: SeedProgram[] = [
     type: "instant",
     sortOrder: 2,
     description:
-      "A lighter-priced instant account. No consistency rule, a 4% daily drawdown, Smart Drawdown 10% → 5% after 5% profit, and payouts on a fixed 7-day cycle after the first 14 days.",
+      "A lighter-priced instant account. No consistency rule, a 4% daily drawdown, Smart Drawdown 10% â†’ 5% after 5% profit, and payouts on a fixed 7-day cycle after the first 14 days.",
     rules: rules({
       family: "instant",
       programType: "Instant Funding Lite",
@@ -177,7 +177,7 @@ const CATALOG: SeedProgram[] = [
       features: [
         "No profit target, no evaluation",
         "No consistency rule",
-        "Smart Drawdown 10% → 5% after 5% profit",
+        "Smart Drawdown 10% â†’ 5% after 5% profit",
         "Fixed 14-day payout cycle, then every 7 days",
         "Scaling to $1.28M",
       ],
@@ -213,7 +213,7 @@ const CATALOG: SeedProgram[] = [
       scaling: { everyPctProfit: 10, maxBalanceUsd: 1_280_000, cadenceDays: 90 },
       scalingSummary: "Balance doubles at 10% profit up to $1.28M.",
       payoutSummary: "First payout 14 days after the first trade, then every 7 days.",
-      bestFor: ["Traders who prefer a static drawdown", "High-volume traders — no lot caps", "Anyone who wants simple maths"],
+      bestFor: ["Traders who prefer a static drawdown", "High-volume traders â€” no lot caps", "Anyone who wants simple maths"],
       features: [
         "No profit target, no evaluation",
         "No lot caps",
@@ -466,7 +466,7 @@ const CATALOG: SeedProgram[] = [
       riskPerTradeIdeaPct: 3,
       maxLot: { fx: 10, commoditiesMetals: 5, indices: 5, crypto: 2 },
       payoutSummary: "On-demand payouts after passing, minimum 1.5% of starting balance or $25.",
-      bestFor: ["Traders who want the lowest pass bar", "Impatient evaluators — no minimum days", "No consistency rule"],
+      bestFor: ["Traders who want the lowest pass bar", "Impatient evaluators â€” no minimum days", "No consistency rule"],
       features: [
         "Single phase, 7% target",
         "No consistency rule",
@@ -601,7 +601,7 @@ const CATALOG: SeedProgram[] = [
       payoutSummary: "On-demand payouts after passing, minimum 1.5% of starting balance or $25.",
       bestFor: ["Traders who like a two-step structure", "Accounts up to $300k", "Risk-managed swing traders"],
       features: [
-        "8% phase 1 → 5% phase 2",
+        "8% phase 1 â†’ 5% phase 2",
         "5% daily / 10% static maximum drawdown",
         "12% static with add-on",
         "3 minimum trading days",
@@ -662,7 +662,7 @@ const CATALOG: SeedProgram[] = [
       payoutSummary: "Payouts as often as every 5 days after passing. Minimum 2% of starting balance or $25.",
       bestFor: ["Small accounts with a two-step path", "Traders who want fast payout cycles", "Tiered split up to 95%"],
       features: [
-        "8% phase 1 → 4% phase 2",
+        "8% phase 1 â†’ 4% phase 2",
         "Payouts every 5 days",
         "Tiered split up to 95%",
         "Best-day rule 15%",
@@ -709,7 +709,7 @@ const CATALOG: SeedProgram[] = [
         commodities: "1:10",
         indices: "1:10",
         crypto: "1:2",
-        swing: "FX 1:30 · Metals 1:8 · Commodities 1:10 · Indices 1:10 · Crypto 1:1",
+        swing: "FX 1:30 Â· Metals 1:8 Â· Commodities 1:10 Â· Indices 1:10 Â· Crypto 1:1",
       },
       platforms: ["MT5"],
       accountCapUsd: 1_000_000,
@@ -718,7 +718,7 @@ const CATALOG: SeedProgram[] = [
       features: [
         "ZAR account sizes from R80,000 to R3.2M",
         "MetaTrader 5 only",
-        "8% phase 1 → 5% phase 2",
+        "8% phase 1 â†’ 5% phase 2",
         "5% daily / 10% static maximum drawdown",
         "Priced in Rand",
       ],
@@ -763,7 +763,7 @@ const CATALOG: SeedProgram[] = [
       },
       weekendHolding: "not_allowed",
       accountClosesHours: 24,
-      payoutSummary: "One payout request after the 24-hour window. Minimum 2% net profit; best trade ≤ 15% of total profit.",
+      payoutSummary: "One payout request after the 24-hour window. Minimum 2% net profit; best trade â‰¤ 15% of total profit.",
       bestFor: ["Fast 24-hour challenges", "Traders who want a 90% split", "Short-burst trading"],
       features: [
         "24-hour instant account",
@@ -817,18 +817,18 @@ const CATALOG: SeedProgram[] = [
         commodities: "1:10",
         indices: "1:10",
         crypto: "1:1",
-        swing: "FX 1:10 · Metals 1:5 · Commodities 1:5 · Indices 1:5 · Crypto 1:1",
+        swing: "FX 1:10 Â· Metals 1:5 Â· Commodities 1:5 Â· Indices 1:5 Â· Crypto 1:1",
       },
       scaling: { everyPctProfit: 10, maxBalanceUsd: 200_000, cadenceDays: 90 },
       scalingSummary: "+25% every 90 days at 10% profit, up to double the account size.",
-      payoutSummary: "Payouts every 5 days. Split rises 60% (days 5–13) → 80% (days 14–27) → 95% (day 28+).",
+      payoutSummary: "Payouts every 5 days. Split rises 60% (days 5â€“13) â†’ 80% (days 14â€“27) â†’ 95% (day 28+).",
       bestFor: ["Futures-style traders", "Traders who dislike daily drawdown rules", "Long-term holders chasing the 95% split"],
       features: [
         "1-step evaluation, 6% target",
         "No daily drawdown",
         "4% EOD trailing maximum drawdown",
         "Payouts every 5 days",
-        "Split 60% → 80% → 95%",
+        "Split 60% â†’ 80% â†’ 95%",
       ],
     }),
     sizes: usdSizes([
@@ -893,9 +893,9 @@ const CATALOG: SeedProgram[] = [
   },
 ];
 
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Add-ons
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const ADDONS: {
   name: string;
@@ -915,7 +915,7 @@ const ADDONS: {
   },
   {
     name: "Extra Drawdown +2%",
-    description: "Add 2% to your maximum drawdown limit (10% → 12% on Two-Phase).",
+    description: "Add 2% to your maximum drawdown limit (10% â†’ 12% on Two-Phase).",
     price: 9900,
     sortOrder: 2,
     programs: [
@@ -933,7 +933,7 @@ const ADDONS: {
     ],
   },
   {
-    name: "Lower Target −2%",
+    name: "Lower Target âˆ’2%",
     description: "Reduce your evaluation profit target by 2 percentage points.",
     price: 7900,
     sortOrder: 3,
@@ -981,9 +981,9 @@ const ADDONS: {
   },
 ];
 
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Promotions
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const ALL_EXCEPT_EVOLVE_PNPL = ["if-evolve", "pass-now-pay-later"];
 
@@ -1015,7 +1015,7 @@ const PROMOTIONS: {
     value: 35,
     excluded: ALL_EXCEPT_EVOLVE_PNPL,
     active: true,
-    label: "35% OFF — static DD & no consistency",
+    label: "35% OFF â€” static DD & no consistency",
     sortOrder: 2,
   },
   {
@@ -1048,7 +1048,7 @@ const PROMOTIONS: {
     value: 25,
     excluded: ["pass-now-pay-later"],
     active: false,
-    label: "Black Friday — new accounts 25%",
+    label: "Black Friday â€” new accounts 25%",
     sortOrder: 6,
   },
   {
@@ -1057,7 +1057,7 @@ const PROMOTIONS: {
     value: 35,
     appliesTo: ["one-phase-pro", "one-phase-clarity", "one-phase-crypto"],
     active: false,
-    label: "Black Friday — One-Phase boost 35%",
+    label: "Black Friday â€” One-Phase boost 35%",
     sortOrder: 7,
   },
   {
@@ -1066,7 +1066,7 @@ const PROMOTIONS: {
     value: 20,
     appliesTo: ["instant-funding-pro", "instant-funding-lite"],
     active: false,
-    label: "Black Friday — flagship 20%",
+    label: "Black Friday â€” flagship 20%",
     sortOrder: 8,
   },
   {
@@ -1074,7 +1074,7 @@ const PROMOTIONS: {
     type: "fixed",
     value: 100,
     active: false,
-    label: "Black Friday — $1 off",
+    label: "Black Friday â€” $1 off",
     sortOrder: 9,
   },
   {
@@ -1088,9 +1088,9 @@ const PROMOTIONS: {
   },
 ];
 
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Site settings
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const SETTINGS: Record<string, string> = {
   brand_name: "Kestrel Funding",
@@ -1106,10 +1106,10 @@ const SETTINGS: Record<string, string> = {
   usdt_trc20_wallet: "TK9rF3vQm2Xs8LpV7cNwYhD6bZaQeJ4uRt",
   refund_wallet_address: "TK9rF3vQm2Xs8LpV7cNwYhD6bZaQeJ4uRt",
   promo_bar_1:
-    "30% OFF PRO & LITE — Use code IF30 — No minimum spend. Not valid on Evolve",
+    "30% OFF PRO & LITE â€” Use code IF30 â€” No minimum spend. Not valid on Evolve",
   promo_bar_2:
-    "35% Off — Choose static drawdown with IF Micro Pro or One-Phase Pro, or trade without a consistency rule on flagship Instant Funding Pro and Lite accounts. Save 35% with code IF35 — Excludes Evolve and Activation Accounts. Terms apply.",
-  seasonal_banner_text: "Black Friday: 35% off One-Phase with code BFBOOST — limited time.",
+    "35% Off â€” Choose static drawdown with IF Micro Pro or One-Phase Pro, or trade without a consistency rule on flagship Instant Funding Pro and Lite accounts. Save 35% with code IF35 â€” Excludes Evolve and Activation Accounts. Terms apply.",
+  seasonal_banner_text: "Black Friday: 35% off One-Phase with code BFBOOST â€” limited time.",
   seasonal_banner_active: "0",
   zar_per_usd: "18.5",
   affiliate_first_rate_bps: "2000",
@@ -1118,25 +1118,25 @@ const SETTINGS: Record<string, string> = {
   affiliate_min_withdrawal_cents: "10000",
   affiliate_discount_code: "PARTNER10",
   order_expiry_minutes: "30",
-  support_hours: "24/5 — Monday to Friday, 24 hours (UTC)",
+  support_hours: "24/5 â€” Monday to Friday, 24 hours (UTC)",
 };
 
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // FAQ
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const FAQS: { category: string; question: string; answer: string }[] = [
   {
     category: "general",
     question: "What is Instant Funding?",
     answer:
-      "Instant Funding is a simulated funded-account program. Instead of passing a multi-week evaluation you buy an account that starts in the funded stage immediately, trade virtual funds on MT5, cTrader or Match-Trader, and request a payout from simulated profits once you meet the program's payout conditions. Every account is demo capital with fictitious funds — no real money is traded.",
+      "Instant Funding is a simulated funded-account program. Instead of passing a multi-week evaluation you buy an account that starts in the funded stage immediately, trade virtual funds on MT5, cTrader or Match-Trader, and request a payout from simulated profits once you meet the program's payout conditions. Every account is demo capital with fictitious funds â€” no real money is traded.",
   },
   {
     category: "payouts",
     question: "How do payouts work?",
     answer:
-      "Profits are paid in USDT on the TRC20 network. Standard programs pay on demand after any first-payout window (usually 14 days), with a minimum of 1.5% of starting balance or $25, whichever is larger. Some programs run on a fixed cycle instead — Lite accounts receive their first payout 14 days after the first trade and every 7 days after that. Request from your dashboard and attach a TRC20 wallet address; payouts are processed manually after review.",
+      "Profits are paid in USDT on the TRC20 network. Standard programs pay on demand after any first-payout window (usually 14 days), with a minimum of 1.5% of starting balance or $25, whichever is larger. Some programs run on a fixed cycle instead â€” Lite accounts receive their first payout 14 days after the first trade and every 7 days after that. Request from your dashboard and attach a TRC20 wallet address; payouts are processed manually after review.",
   },
   {
     category: "rules",
@@ -1148,7 +1148,7 @@ const FAQS: { category: string; question: string; answer: string }[] = [
     category: "rules",
     question: "What is the consistency / best-day rule?",
     answer:
-      "At payout time, some programs cap how much of your total profit can come from a single best trading day — for example 15% on Instant Funding Lite, 20% on Pass Now Pay Later, or 40% on One-Phase PRO. If your best day is 60% of your total profit and the limit is 40%, the payout request is declined until your other days catch up. Instant Funding PRO has no consistency rule at all.",
+      "At payout time, some programs cap how much of your total profit can come from a single best trading day â€” for example 15% on Instant Funding Lite, 20% on Pass Now Pay Later, or 40% on One-Phase PRO. If your best day is 60% of your total profit and the limit is 40%, the payout request is declined until your other days catch up. Instant Funding PRO has no consistency rule at all.",
   },
   {
     category: "rules",
@@ -1178,7 +1178,7 @@ const FAQS: { category: string; question: string; answer: string }[] = [
     category: "payouts",
     question: "What is the minimum payout?",
     answer:
-      "On on-demand programs the minimum request is the larger of 1.5% of your starting balance or $25 — for a $10,000 account that is $150. IF Micro PRO requires at least 5% profit; IF Micro Clarity and Crypto need 3%; IF Starter needs 2% net profit. Fixed-cycle programs like Instant Funding Lite pay out whatever profit is available at the cycle date.",
+      "On on-demand programs the minimum request is the larger of 1.5% of your starting balance or $25 â€” for a $10,000 account that is $150. IF Micro PRO requires at least 5% profit; IF Micro Clarity and Crypto need 3%; IF Starter needs 2% net profit. Fixed-cycle programs like Instant Funding Lite pay out whatever profit is available at the cycle date.",
   },
   {
     category: "rules",
@@ -1208,7 +1208,7 @@ const FAQS: { category: string; question: string; answer: string }[] = [
     category: "account",
     question: "Can I reset or re-enter a challenge?",
     answer:
-      "If an evaluation or instant account breaches a drawdown limit it is closed and a new purchase is required — you can buy the same configuration again at the current quantity discount or promo price. Expired unpaid orders are never reused; the checkout page offers a fresh order with a new 30-minute window.",
+      "If an evaluation or instant account breaches a drawdown limit it is closed and a new purchase is required â€” you can buy the same configuration again at the current quantity discount or promo price. Expired unpaid orders are never reused; the checkout page offers a fresh order with a new 30-minute window.",
   },
   {
     category: "affiliate",
@@ -1224,9 +1224,9 @@ const FAQS: { category: string; question: string; answer: string }[] = [
   },
 ];
 
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Legal + content pages (original copy, same intent and headings as reference)
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const DISCLAIMER =
   "All accounts are simulated/demo accounts with fictitious funds. No real capital is traded or at risk. Kestrel Funding is a simulated trading platform for educational and evaluation purposes only.";
@@ -1311,7 +1311,7 @@ We accept USDT on the TRC20 network only. Refunds are also paid in USDT TRC20 an
 - You paid an order and no account has been provisioned yet, and you request cancellation before verification is completed.
 - A duplicate payment was made for the same order.
 - An overpayment occurred because you sent more USDT than the amount shown.
-- An order expired unpaid — in which case no funds were received and no refund is needed.
+- An order expired unpaid â€” in which case no funds were received and no refund is needed.
 
 ## 3. When a refund is not granted
 - An account that was provisioned and then breached a drawdown rule or was closed for prohibited conduct.
@@ -1388,7 +1388,7 @@ Kestrel Funding Ltd, registered in England and Wales, company number 14892031.`,
     body: `These Trading Rules apply to every simulated account. Program pages set the exact values; this page explains how they are enforced.
 
 ## Drawdown types
-**Static** — the maximum loss floor is fixed at a percentage below your starting balance and never moves. **Trailing equity** — the floor trails the highest equity reached, so profits locked in raise your floor. **EOD trailing** — same as trailing, measured on end-of-day balance. **Smart Drawdown** — starts static at 10%; once your account reaches +5% profit, the limit becomes a 5% trailing drawdown floored at your starting balance.
+**Static** â€” the maximum loss floor is fixed at a percentage below your starting balance and never moves. **Trailing equity** â€” the floor trails the highest equity reached, so profits locked in raise your floor. **EOD trailing** â€” same as trailing, measured on end-of-day balance. **Smart Drawdown** â€” starts static at 10%; once your account reaches +5% profit, the limit becomes a 5% trailing drawdown floored at your starting balance.
 
 ## Daily drawdown
 Measured from the day's starting balance or equity snapshot. A breach of the daily limit closes the account immediately, even if the overall maximum loss limit is still far away.
@@ -1422,7 +1422,7 @@ const BLOG_POSTS: { slug: string; title: string; body: string }[] = [
     body: `Smart Drawdown is the rule that makes Instant Funding PRO and Lite different from every static account you have traded before.
 
 ## What it does
-You start with 10% room below your starting balance. Nothing moves until you are 5% in profit. At that point the drawdown tightens to 5% and trails your peak equity — but the floor never drops below your starting balance.
+You start with 10% room below your starting balance. Nothing moves until you are 5% in profit. At that point the drawdown tightens to 5% and trails your peak equity â€” but the floor never drops below your starting balance.
 
 ## Why it matters for your first payout
 On a $10,000 account the initial buffer is $1,000. At $10,500 of equity the floor locks at break-even, so every subsequent closed trade is protected. That is why the 14-day first payout window rewards patient traders: once you are past +5%, the account is effectively playing with house money.
@@ -1438,13 +1438,13 @@ ${DISCLAIMER}`,
     body: `Pass Now Pay Later asks for $4 to start and a 2% target before the rest of the fee is due. Here is how the maths falls out on the $50,000 size.
 
 ## The challenge stage
-You need $1,000 of simulated profit with a $3,000 static maximum loss. There is no daily loss limit and no time limit, and the minimum trading days are none — so a clean two-day push is allowed if your best day stays under the 20% consistency level at payout.
+You need $1,000 of simulated profit with a $3,000 static maximum loss. There is no daily loss limit and no time limit, and the minimum trading days are none â€” so a clean two-day push is allowed if your best day stays under the 20% consistency level at payout.
 
 ## The funded stage
 After paying the activation fee within 29 days you trade a funded account with a 3% daily drawdown, a 6% trailing equity maximum drawdown, 80% split and payouts every 7 days once you are 3% in profit. The floating-loss limit is 1.5% of the account.
 
 ## The trap to avoid
-The funded stage trails equity, not balance. A single open trade at -1.5% is the hard stop — the 6% trailing floor is for closed risk.
+The funded stage trails equity, not balance. A single open trade at -1.5% is the hard stop â€” the 6% trailing floor is for closed risk.
 
 ${DISCLAIMER}`,
   },
@@ -1466,15 +1466,15 @@ ${DISCLAIMER}`,
   },
 ];
 
-// ────────────────────────────────────────────────────────────────────────────
-// Live users feed — 96 seeded entries across 38 countries
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Live users feed â€” 96 seeded entries across 38 countries
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const COUNTRIES: { country: string; code: string; names: string[] }[] = [
   { country: "United States", code: "US", names: ["John D.", "Marcus T.", "Emily R.", "Tyler B.", "Ava W.", "Jordan K."] },
   { country: "United Kingdom", code: "GB", names: ["Oliver H.", "Sarah M.", "James P.", "Chloe W.", "Harry G."] },
   { country: "Germany", code: "DE", names: ["Michael K.", "Lena S.", "Jonas W.", "Felix B.", "Anna R."] },
-  { country: "France", code: "FR", names: ["Lucas M.", "Camille D.", "Théo L.", "Manon G."] },
+  { country: "France", code: "FR", names: ["Lucas M.", "Camille D.", "ThÃ©o L.", "Manon G."] },
   { country: "South Africa", code: "ZA", names: ["Thabo N.", "Lerato M.", "Sipho K.", "Naledi D."] },
   { country: "Nigeria", code: "NG", names: ["Chinedu O.", "Aisha B.", "Tunde A.", "Ngozi E."] },
   { country: "India", code: "IN", names: ["Arjun S.", "Priya N.", "Rohan M.", "Ananya V."] },
@@ -1491,7 +1491,7 @@ const COUNTRIES: { country: string; code: string; names: string[] }[] = [
   { country: "Thailand", code: "TH", names: ["Somchai P.", "Ploy K.", "Niran C."] },
   { country: "Vietnam", code: "VN", names: ["Minh N.", "Linh T.", "Hung D."] },
   { country: "Poland", code: "PL", names: ["Jakub K.", "Zofia N.", "Piotr W."] },
-  { country: "Spain", code: "ES", names: ["Pablo G.", "Lucía M.", "Álvaro F."] },
+  { country: "Spain", code: "ES", names: ["Pablo G.", "LucÃ­a M.", "Ãlvaro F."] },
   { country: "Italy", code: "IT", names: ["Marco R.", "Giulia B.", "Luca V."] },
   { country: "Netherlands", code: "NL", names: ["Daan V.", "Sanne D.", "Bram J."] },
   { country: "Sweden", code: "SE", names: ["Erik L.", "Elsa A.", "Oscar H."] },
@@ -1532,12 +1532,12 @@ function label_for(size: number, currency = "USD"): string {
   return `$${size}`;
 }
 
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Seed
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-async function main() {
-  console.log("• clearing database");
+export async function main(): Promise<void> {
+  console.log("â€¢ clearing database");
   await prisma.$transaction([
     prisma.auditLog.deleteMany(),
     prisma.accountEvent.deleteMany(),
@@ -1564,12 +1564,12 @@ async function main() {
     prisma.siteSetting.deleteMany(),
   ]);
 
-  console.log("• settings");
+  console.log("â€¢ settings");
   for (const [key, value] of Object.entries(SETTINGS)) {
     await prisma.siteSetting.create({ data: { key, value } });
   }
 
-  console.log("• programs & sizes");
+  console.log("â€¢ programs & sizes");
   const program_ids: Record<string, string> = {};
   const size_ids: Record<string, string[]> = {};
   for (const p of CATALOG) {
@@ -1605,7 +1605,7 @@ async function main() {
     }
   }
 
-  console.log("• add-ons");
+  console.log("â€¢ add-ons");
   for (const a of ADDONS) {
     const addon = await prisma.addon.create({
       data: {
@@ -1627,7 +1627,7 @@ async function main() {
     }
   }
 
-  console.log("• promotions");
+  console.log("â€¢ promotions");
   for (const promo of PROMOTIONS) {
     await prisma.promotion.create({
       data: {
@@ -1646,7 +1646,7 @@ async function main() {
     });
   }
 
-  console.log("• faq & content");
+  console.log("â€¢ faq & content");
   let faqOrder = 0;
   for (const f of FAQS) {
     await prisma.faqItem.create({ data: { ...f, sortOrder: faqOrder++ } });
@@ -1663,7 +1663,7 @@ async function main() {
     });
   }
 
-  console.log("• live feed");
+  console.log("â€¢ live feed");
   await prisma.liveFeedSetting.create({
     data: { id: 1, enabled: true, rotationMinSeconds: 3, rotationMaxSeconds: 8, maxVisibleEntries: 1 },
   });
@@ -1694,7 +1694,7 @@ async function main() {
     });
   }
 
-  console.log("• users (admin, demo trader, demo affiliate)");
+  console.log("â€¢ users (admin, demo trader, demo affiliate)");
   const adminEmail = process.env.ADMIN_EMAIL || "admin@kestrelfunding.com";
   const adminPassword = process.env.ADMIN_PASSWORD || "KestrelAdmin!2026";
   const adminTotp = process.env.ADMIN_TOTP_SECRET || "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP";
@@ -1771,7 +1771,7 @@ async function main() {
     },
   });
   await prisma.accountEvent.create({
-    data: { accountId: demoAccount.id, type: "created", message: "Account provisioned and activated — Instant Funding PRO $80,000 on MT5.", createdAt: new Date(now - 22 * 86_400_000) },
+    data: { accountId: demoAccount.id, type: "created", message: "Account provisioned and activated â€” Instant Funding PRO $80,000 on MT5.", createdAt: new Date(now - 22 * 86_400_000) },
   });
   // Equity curve events
   const curve = [8_000_000, 8_012_000, 8_045_000, 8_021_000, 8_118_000, 8_190_000, 8_164_000, 8_271_000, 8_342_000, 8_405_000, 8_388_000, 8_470_000, 8_521_000, 8_590_000, 8_572_000, 8_640_000, 8_655_000];
@@ -1800,17 +1800,22 @@ async function main() {
     data: { userId: partnerUser.id, code: "JORDAN10", tier: 2, commissionRate: 2500, lifetimeRate: 1500, approved: true, clicks: 128 },
   });
 
-  console.log("✓ seed complete");
+  console.log("âœ“ seed complete");
   console.log(`  admin: ${adminEmail} / ${adminPassword}`);
   console.log(`  demo trader: demo@kestrelfunding.com (magic link)`);
   console.log(`  demo affiliate: partner@kestrelfunding.com (magic link)`);
 }
 
-main()
-  .catch((e) => {
-    console.error(e);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+
+// Auto-run only when executed directly (`tsx prisma/seed.ts`); importing `main` from the setup route does not seed on import.
+const invoked_directly = process.argv[1] ? /(^|[\\/])seed\.[cm]?[jt]s$/.test(process.argv[1]) : false;
+if (invoked_directly) {
+  main()
+    .catch((e) => {
+      console.error(e);
+      process.exit(1);
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}
